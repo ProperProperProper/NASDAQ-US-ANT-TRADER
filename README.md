@@ -16,6 +16,25 @@ optimization, SQLite market data, native paper trading app, Apple Silicon, Rust.
 Research and backtesting code for a long-only intraday price-grid strategy driven
 only by completed-candle open crossings.
 
+# NASDAQ-US-ANT-TRADER
+
+Python research and paper-trading tools for US equities, with a native macOS control app and a bundled Rust AI gateway. The repository documents a Moomoo OpenD data path and SIMULATE-only paper execution.
+
+## Requirements and quick start
+
+The trading scripts require Python 3 and the packages in `requirements.txt`. Broker data access requires Moomoo OpenD running locally; the native interface and bundled gateway have additional macOS/Rust requirements documented in their directories. Review `trading_system.json` and `docs/PAPER_BOT_OPERATIONS.md` before running any process.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 -m pytest tests
+```
+
+The Python tests cover selected strategy and exit-arbiter modules. They do not validate live broker connectivity or trading performance. Use SIMULATE only; market data, backtests, and paper results can be incomplete and do not predict future results. This repository is not financial advice.
+
+The main Python data, strategy, storage, and bot modules are at the repository root; `DesktopApp.swift` contains the macOS UI; `ai_gateway/` contains the Rust gateway.
+
 ## Highlights
 
 - Moomoo OpenD candle ingestion with SQLite persistence.
